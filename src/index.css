@@ -1,0 +1,26 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #e1efe5, #f3f6ed);
+  color: #253e32;
+}
+
+#root {
+  width: 100%;
+  max-width: 650px;
+}
+
+button,
+input {
+  font-family: inherit;
+}

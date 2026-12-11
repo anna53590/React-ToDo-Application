@@ -1,0 +1,435 @@
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  padding: 36px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 15px 50px #173c2920;
+  animation: appear 0.5s ease;
+}
+
+.subtitle {
+  color: #398366;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: 36px;
+  margin: 8px 0;
+  color: #183c30;
+}
+
+.description {
+  color: #718078;
+  margin-bottom: 28px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #d5e0da;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+form input:focus {
+  outline: 2px solid #398366;
+}
+
+button {
+  background: #28785a;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background: #1d5e46;
+  transform: translateY(-2px);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #718078;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e6eee9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #398366;
+  transition: width 0.4s ease;
+}
+
+.task-list {
+  padding: 0;
+  list-style: none;
+  margin-top: 24px;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: #f4f8f5;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  animation: appear 0.3s ease;
+}
+
+.task-list li span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #28785a;
+  cursor: pointer;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #91a098;
+}
+
+.delete-button {
+  background: #fbe9e9;
+  color: #b54141;
+  padding: 8px 12px;
+}
+
+.delete-button:hover {
+  background: #f5cece;
+}
+
+.empty {
+  text-align: center;
+  color: #84938a;
+  padding: 24px;
+}
+
+footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 12px;
+  color: #84938a;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  form {
+    flex-direction: column;
+  }
+}
+
+/* Drag and drop styling */
+
+.drag-hint {
+  font-size: 12px;
+  color: #84938a;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.task-list {
+  margin-top: 10px;
+}
+
+.task-list .task-item {
+  position: relative;
+  animation: none;
+  border: 1px solid transparent;
+}
+
+.drag-handle {
+  background: transparent;
+  color: #9baa9f;
+  font-size: 26px;
+  line-height: 1;
+  padding: 6px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  flex-shrink: 0;
+  transition: color 0.2s, background 0.2s;
+}
+
+.drag-handle:hover {
+  background: #e1ece4;
+  color: #28785a;
+  transform: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+  transform: none;
+}
+
+.task-list .dragging {
+  background: #ffffff;
+  border-color: #398366;
+  box-shadow: 0 12px 30px #173c2930;
+}
+
+.dragging .drag-handle {
+  cursor: grabbing;
+  color: #28785a;
+}
+
+/* Delete confirmation window */
+
+.delete-dialog {
+  width: min(400px, calc(100% - 32px));
+  max-width: 100%;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 25px 80px #00000030;
+
+  opacity: 0;
+  transform: translateY(15px) scale(0.94);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    display 0.25s allow-discrete,
+    overlay 0.25s allow-discrete;
+}
+
+.delete-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.delete-dialog::backdrop {
+  background: #10291f00;
+  backdrop-filter: blur(0px);
+
+  transition:
+    background 0.25s ease,
+    backdrop-filter 0.25s ease,
+    display 0.25s allow-discrete,
+    overlay 0.25s allow-discrete;
+}
+
+.delete-dialog[open]::backdrop {
+  background: #10291f80;
+  backdrop-filter: blur(4px);
+}
+
+/* Smooth opening animation */
+
+@starting-style {
+  .delete-dialog[open] {
+    opacity: 0;
+    transform: translateY(15px) scale(0.94);
+  }
+
+  .delete-dialog[open]::backdrop {
+    background: #10291f00;
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* Confirmation window content */
+
+.confirmation-modal {
+  padding: 32px;
+  text-align: center;
+}
+
+.modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #fbe9e9;
+  color: #b54141;
+}
+
+.confirmation-modal h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  color: #183c30;
+}
+
+.confirmation-modal p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #718078;
+}
+
+.modal-task-name {
+  display: block;
+  margin-top: 6px;
+  color: #253e32;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-modal .modal-warning {
+  font-size: 12px;
+  color: #98a29c;
+  margin-bottom: 24px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 13px 10px;
+}
+
+/* Cancel button */
+
+.cancel-button {
+  background: #edf2ee;
+  color: #253e32;
+}
+
+.cancel-button:hover {
+  background: #dce8df;
+}
+
+/* Confirm delete button */
+
+.confirm-delete-button {
+  background: #b54141;
+  color: white;
+}
+
+.confirm-delete-button:hover {
+  background: #963333;
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .delete-dialog,
+  .delete-dialog::backdrop {
+    transition: none;
+  }
+}
+
+/* Task input validation */
+
+.task-form-wrapper {
+  margin-bottom: 30px;
+}
+
+.task-form-wrapper form {
+  margin-bottom: 0;
+}
+
+form input.input-error {
+  border-color: #b54141;
+  background: #fff6f6;
+  animation: shake 0.35s ease;
+}
+
+form input.input-error:focus {
+  outline: 2px solid #b5414140;
+}
+
+/* Error message */
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  color: #b54141;
+  font-size: 13px;
+  animation: errorAppear 0.25s ease;
+}
+
+.error-message svg {
+  flex-shrink: 0;
+}
+
+/* Shaking animation */
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  20%, 60% {
+    transform: translateX(-5px);
+  }
+
+  40%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+/* Error message animation */
+
+@keyframes errorAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  form input.input-error,
+  .error-message {
+    animation: none;
+  }
+}
